@@ -1,0 +1,27 @@
+name: Nightly
+
+on:
+  schedule:
+    # SimulationCraft's own job starts at midnight and is done between 3 and 5, some nights later
+    - cron: '23 5 * * *'
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: nightly
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Take the newest SimulationCraft, try it and release it
+        shell: pwsh
+        run: ./publish.ps1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          # Only needed if GitHub doesn't let the job's own key fetch another project's files
+          SIMC_TOKEN: ${{ secrets.SIMC_TOKEN }}
