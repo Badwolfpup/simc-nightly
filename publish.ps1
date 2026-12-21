@@ -62,7 +62,7 @@ Invoke-Gh release create $tag $out $info --title "SimulationCraft $version, $($f
   --notes "``simc.exe`` from SimulationCraft's own nightly build, unchanged. Source code: $source. License: GPL-3.0, see ``COPYING`` in the file."
 
 # A few are enough: they are only here to be fetched, and the project has the rest
-$old = Invoke-Gh release list --limit 100 --json tagName,createdAt --jq 'sort_by(.createdAt) | reverse | .[7:][].tagName'
+$old = Invoke-Gh release list --limit 100 --json 'tagName,createdAt' --jq 'sort_by(.createdAt) | reverse | .[7:][].tagName'
 foreach ($one in $old | Where-Object { $_ }) { Invoke-Gh release delete $one --yes --cleanup-tag }
 
 # Which build is the newest is also kept in the repository. GitHub stops the job when nothing has happened there for 60 days

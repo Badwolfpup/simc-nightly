@@ -17,7 +17,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Take the newest SimulationCraft, try it and release it
         shell: pwsh
         run: ./publish.ps1
