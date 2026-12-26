@@ -1,10 +1,10 @@
 {
-  "id": 17823805419,
-  "builtAt": "2026-12-25T04:01:34Z",
+  "id": 17891255651,
+  "builtAt": "2026-12-26T03:59:42Z",
   "version": "1210.01",
-  "commit": "3071974",
-  "tag": "nightly-17823805419",
+  "commit": "34276c9",
+  "tag": "nightly-17891255651",
   "file": "simc-win64.zip",
-  "size": 16206598,
-  "sha256": "ead3474eb1c3d74a01cd358d1cdfeac4bb60e4825e8300c676be69952bb66336"
+  "size": 16206196,
+  "sha256": "579aaaf45a6de1ce367546299ed40f77b3914fa21a21c45110da219944697e40"
 }
